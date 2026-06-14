@@ -13,7 +13,7 @@ const register = async (req, res, next) => {
       name,
       email,
       password,
-      role: role || 'user',
+      role: role || 'USER', // default to USER if not provided
     });
 
     res.status(201).json({

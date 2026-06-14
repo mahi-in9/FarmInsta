@@ -1,7 +1,7 @@
-const jwt                  = require('jsonwebtoken');
-const User                 = require('../models/User');
+const jwt = require('jsonwebtoken');
+const User = require('../models/User');
 const { generateTokenPair } = require('../utils/generateTokens');
-const ApiError             = require('../utils/ApiError');
+const ApiError = require('../utils/ApiError');
 
 /**
  * registerUser — creates a new user account.
@@ -16,7 +16,12 @@ const registerUser = async ({ name, email, password, role }) => {
     throw new ApiError(409, 'An account with this email already exists');
   }
 
-  const user = await User.create({ name, email, password });
+  const user = await User.create({
+    name,
+    email,
+    password,
+    role
+  });
 
   const { accessToken, refreshToken } = generateTokenPair(
     user._id.toString(),
