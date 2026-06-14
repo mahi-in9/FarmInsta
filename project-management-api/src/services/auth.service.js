@@ -9,7 +9,7 @@ const ApiError             = require('../utils/ApiError');
  * @param   {{ name, email, password }} data
  * @returns {{ user, accessToken, refreshToken }}
  */
-const registerUser = async ({ name, email, password }) => {
+const registerUser = async ({ name, email, password, role }) => {
   // Check for duplicate email before attempting to save
   const existing = await User.findOne({ email });
   if (existing) {
