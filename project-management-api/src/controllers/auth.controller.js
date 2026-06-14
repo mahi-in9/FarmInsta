@@ -7,17 +7,18 @@ const authService = require('../services/auth.service');
  */
 const register = async (req, res, next) => {
   try {
-    const { name, email, password } = req.body;
+    const { name, email, password, role } = req.body;
 
     const { user, accessToken, refreshToken } = await authService.registerUser({
       name,
       email,
       password,
+      role: role || 'user',
     });
 
     res.status(201).json({
-      success:      true,
-      message:      'Account created successfully',
+      success: true,
+      message: 'Account created successfully',
       accessToken,
       refreshToken,
       user,
@@ -42,8 +43,8 @@ const login = async (req, res, next) => {
     });
 
     res.status(200).json({
-      success:      true,
-      message:      'Login successful',
+      success: true,
+      message: 'Login successful',
       accessToken,
       refreshToken,
       user,
@@ -66,8 +67,8 @@ const refreshToken = async (req, res, next) => {
       await authService.refreshTokens(token);
 
     res.status(200).json({
-      success:      true,
-      message:      'Tokens refreshed successfully',
+      success: true,
+      message: 'Tokens refreshed successfully',
       accessToken,
       refreshToken: newRefreshToken,
     });
